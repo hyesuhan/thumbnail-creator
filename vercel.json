@@ -1,4 +1,5 @@
 {
   "buildCommand": null,
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "rewrites": [{ "source": "/", "destination": "/thumbnail-creator.html" }]
 }

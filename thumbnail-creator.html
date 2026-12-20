@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>블로그 썸네일 생성기</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <h1>블로그 썸네일 만들기</h1>
+      <p>제목이랑 배경색만 골라도 10초면 끝나요.</p>
+    </header>
+
+    <div class="layout">
+      <form id="form" class="panel">
+        <section class="field-group">
+          <div class="field">
+            <label for="title">제목 <span class="required">*</span></label>
+            <input type="text" id="title" name="title" required>
+            <p id="titleHint" class="hint">제목을 입력해주세요</p>
+          </div>
+
+          <div class="field">
+            <label for="subtitle">부제목</label>
+            <input type="text" id="subtitle" name="subtitle">
+          </div>
+
+          <div class="field">
+            <label for="author">작성자 닉네임</label>
+            <input type="text" id="author" name="author">
+          </div>
+        </section>
+
+        <section class="field-group">
+          <div class="field">
+            <label for="bgHex">배경 색상</label>
+            <input type="text" id="bgHex" name="bgHex" placeholder="#6C63FF">
+          </div>
+          <div id="presets" class="chip-row swatch-row"></div>
+        </section>
+
+        <section class="field-group">
+          <p class="field-label">템플릿</p>
+          <div id="templates" class="chip-row"></div>
+        </section>
+
+        <section class="field-group">
+          <p class="field-label">사이즈</p>
+          <div class="chip-row size-toggle">
+            <button type="button" id="ratio169">16:9</button>
+            <button type="button" id="ratio11">1:1</button>
+          </div>
+        </section>
+
+        <button type="button" id="download" class="btn-primary">PNG 다운로드</button>
+      </form>
+
+      <div class="preview-card">
+        <canvas id="preview"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
