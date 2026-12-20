@@ -16,6 +16,7 @@ const templatesContainer = document.getElementById('templates');
 const ratio169Btn = document.getElementById('ratio169');
 const ratio11Btn = document.getElementById('ratio11');
 const downloadBtn = document.getElementById('download');
+const titleHint = document.getElementById('titleHint');
 
 const state = {
   title: '',
@@ -46,7 +47,9 @@ function redraw() {
     author: state.author,
   });
 
-  downloadBtn.disabled = state.title.trim() === '';
+  const titleEmpty = state.title.trim() === '';
+  downloadBtn.disabled = titleEmpty;
+  titleHint.classList.toggle('visible', titleEmpty);
   syncPresetHighlight();
 }
 

@@ -15,6 +15,15 @@ function wrapWords(text, maxWidth, fontSize, measure) {
   return lines;
 }
 
+function truncateToWidth(line, fontSize, maxWidth, measure, force = false) {
+  if (!force && measure(line, fontSize) <= maxWidth) return line;
+  let trimmed = line;
+  while (trimmed.length > 0 && measure(`${trimmed}…`, fontSize) > maxWidth) {
+    trimmed = trimmed.slice(0, -1);
+  }
+  return `${trimmed}…`;
+}
+
 export function fitText({ text, maxWidth, maxHeight, startFontSize, minFontSize, lineHeightRatio, measure }) {
   let fontSize = startFontSize;
   let lines = wrapWords(text, maxWidth, fontSize, measure);
@@ -25,15 +34,14 @@ export function fitText({ text, maxWidth, maxHeight, startFontSize, minFontSize,
   }
 
   if (lines.length * fontSize * lineHeightRatio <= maxHeight) {
-    return { fontSize, lines };
+    return {
+      fontSize,
+      lines: lines.map((line) => truncateToWidth(line, fontSize, maxWidth, measure)),
+    };
   }
 
   const maxLines = Math.max(1, Math.floor(maxHeight / (minFontSize * lineHeightRatio)));
   const kept = lines.slice(0, maxLines);
-  let lastLine = kept[kept.length - 1];
-  while (lastLine.length > 0 && measure(`${lastLine}…`, minFontSize) > maxWidth) {
-    lastLine = lastLine.slice(0, -1);
-  }
-  kept[kept.length - 1] = `${lastLine}…`;
+  kept[kept.length - 1] = truncateToWidth(kept[kept.length - 1], fontSize, maxWidth, measure, true);
   return { fontSize, lines: kept };
 }

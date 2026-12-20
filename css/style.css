@@ -51,6 +51,17 @@ input[type="text"] {
   font-family: inherit;
 }
 
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #c0392b;
+  display: none;
+}
+
+.hint.visible {
+  display: block;
+}
+
 #presets,
 #templates {
   display: flex;

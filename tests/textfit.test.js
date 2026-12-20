@@ -27,3 +27,10 @@ test('truncates last line with ellipsis when still overflowing at minFontSize', 
   assert.strictEqual(r.fontSize, 10);
   assert.ok(r.lines[r.lines.length - 1].endsWith('…'));
 });
+
+test('truncates a single unbreakable token that overflows maxWidth', () => {
+  const r = fitText({ text: 'superlongnicknamethatwillneverfit', maxWidth: 100, maxHeight: 26, startFontSize: 20, minFontSize: 20, lineHeightRatio: 1.3, measure });
+  assert.strictEqual(r.lines.length, 1);
+  assert.ok(r.lines[0].endsWith('…'));
+  assert.ok(measure(r.lines[0], r.fontSize) <= 100);
+});
