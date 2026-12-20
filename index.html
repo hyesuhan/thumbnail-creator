@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>블로그 썸네일 생성기</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <form id="form">
+      <section>
+        <label for="title">제목 (필수)</label>
+        <input type="text" id="title" name="title" required>
+
+        <label for="subtitle">부제목</label>
+        <input type="text" id="subtitle" name="subtitle">
+
+        <label for="author">작성자 닉네임</label>
+        <input type="text" id="author" name="author">
+      </section>
+
+      <section>
+        <label for="bgHex">배경 색상 (hex)</label>
+        <input type="text" id="bgHex" name="bgHex" placeholder="#6C63FF">
+        <div id="presets"></div>
+      </section>
+
+      <section>
+        <p>템플릿</p>
+        <div id="templates"></div>
+      </section>
+
+      <section>
+        <p>사이즈</p>
+        <button type="button" id="ratio169">16:9</button>
+        <button type="button" id="ratio11">1:1</button>
+      </section>
+
+      <button type="button" id="download">PNG 다운로드</button>
+    </form>
+
+    <canvas id="preview"></canvas>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
