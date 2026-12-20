@@ -58,6 +58,22 @@ input[type="text"] {
   gap: 8px;
 }
 
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.swatch.selected,
+#templates button.selected,
+#ratio169.selected,
+#ratio11.selected {
+  border-color: #1e1e1e;
+  outline: 2px solid #6c63ff;
+}
+
 canvas {
   flex: 1 1 480px;
   max-width: 100%;
